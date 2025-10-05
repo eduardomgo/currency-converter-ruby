@@ -1,24 +1,23 @@
-# README
+README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails version 8.0.3
+Ruby 3.4.4
 
-Things you may want to cover:
+Using Docker Compose:
+Start the Docker daemon
+Run: docker compose up --build in the terminal, WSL, or PowerShell
 
-* Ruby version
+Without Docker Compose:
+Install the corresponding versions of Rails and Ruby.
+bundle install
+rails db:create
+rails db:migrate
+rails s
 
-* System dependencies
+Tests are run with RSpec:
+bundle exec rspec
 
-* Configuration
+The .env-example file contains all the environment variables expected by the project.
+I’m using the dotenv library.
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+The transactions route was implemented as requested, sending the user_id, although I believe it doesn’t make much sense for a user to be able to view other users’ transactions.
