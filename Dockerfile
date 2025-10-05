@@ -9,7 +9,7 @@ RUN apt-get update -qq && apt-get install -y \
   nodejs \
   postgresql-client
 
-WORKDIR /
+WORKDIR /app
 
 COPY Gemfile ./
 
