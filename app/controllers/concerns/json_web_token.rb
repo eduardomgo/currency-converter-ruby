@@ -13,9 +13,7 @@ module JsonWebToken
   def jwt_decode(token)
     body = JWT.decode(token, SECRET_KEY)[0]
     HashWithIndifferentAccess.new body
-  rescue JWT::ExpiredSignature, JWT::VerificationError => e
-    raise ExceptionHandler::ExpiredSignature, e.message
-  rescue JWT::DecodeError, JWT::VerificationError => e
-    raise ExceptionHandler::DecodeError, e.message
+  rescue JWT::DecodeError
+    return {"error": e.message}
   end
 end

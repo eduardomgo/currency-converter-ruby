@@ -23,13 +23,12 @@ class ApplicationController < ActionController::API
   def authentication
     header = request.headers['Authentication']
     header = header.split(' ').last if header
-    begin
-      decoded = JsonWebToken.decode(header)
-      @current_user = User.find(decoded[:user_id])
-    rescue ActiveRecord::RecordNotFound => e
-      render json: { errors: e.message }, status: :unauthorized
-    rescue JWT::DecodeError => e
-      render json: { errors: e.message }, status: :unauthorized
-    end
+
+    decoded = jwt_decode(header)
+  rescue => e
+    return render json: {message: "Invalid Token"}, status: :unauthorized
+  else
+    @current_user = User.find(decoded[:user_id])
+    return render json: {message: "Token has expired"}, status: :unauthorized if @current_user.nil?
   end
 end
