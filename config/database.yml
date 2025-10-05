@@ -1,7 +1,7 @@
 default: &default
   adapter: postgresql
   encoding: unicode
-  host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+  host: localhost
   username: postgres
   password: password
   pool: 5
@@ -9,3 +9,7 @@ default: &default
 development:
   <<: *default
   database: currency_converter
+
+test:
+  <<: *default
+  database: currency_converter_test
