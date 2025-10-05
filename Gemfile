@@ -12,6 +12,9 @@ gem "puma", ">= 5.0"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
 
+# Use Serializer for JSON
+gem 'active_model_serializers', '~> 0.10.0'
+
 # dotenv support for Rails
 gem 'dotenv-rails', groups: %i[ development test ]
 
