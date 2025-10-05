@@ -8,7 +8,7 @@ Start the Docker daemon
 Run: docker compose up --build in the terminal, WSL, or PowerShell
 
 Without Docker Compose:
-Install the corresponding versions of Rails and Ruby.
+Install the corresponding versions of Rails(8.0.3) and Ruby(3.4.4).
 bundle install
 rails db:create
 rails db:migrate
