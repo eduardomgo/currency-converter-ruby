@@ -21,7 +21,7 @@ class ApplicationController < ActionController::API
   end
     
   def authentication
-    header = request.headers['Authorization']
+    header = request.headers['Authentication']
     header = header.split(' ').last if header
     begin
       decoded = JsonWebToken.decode(header)

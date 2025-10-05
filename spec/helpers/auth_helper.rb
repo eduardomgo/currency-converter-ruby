@@ -12,7 +12,7 @@ module AuthHelper
     "Bearer #{token}"
   end
 
-  def auth_headers_for(user)
-    api_key_header.merge('Authorization' => bearer_token_for(user))
+  def authentication_headers_for(user)
+    api_key_header.merge('Authentication' => bearer_token_for(user))
   end
 end
