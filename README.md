@@ -2,6 +2,10 @@
 ## Overview
 A simple currency conversion API built with Ruby on Rails 8.0.3. It follows standard REST conventions and includes authentication, validations, and RSpec test coverage.
 
+The project uses an API key (configured via environment variables) to secure external requests. User authentication is handled through JWT tokens, which expire after 7 days.
+
+Because the external API’s /latest endpoint does not specify how often its data is refreshed, no caching or persistence layer was implemented for exchange rates, saving those values without knowing their validity window could lead to inconsistencies. However, Redis is already configured in the project to support future caching once that interval is defined, allowing quick and safe implementation later.
+
 ## Prequisites
 ``` 
 Rails 8.0.3
