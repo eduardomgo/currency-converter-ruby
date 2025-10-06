@@ -1,7 +1,7 @@
 class TransactionsController < ApplicationController
   def index
-    return render json: { error: 'user_id param is required' }, status: :bad_request unless params[:user_id].present?
-    @transactions = Transaction.where(user_id: params[:user_id]) 
+    return render json: { error: "user_id param is required" }, status: :bad_request unless params[:user_id].present?
+    @transactions = Transaction.where(user_id: params[:user_id])
     render json: @transactions
   end
 

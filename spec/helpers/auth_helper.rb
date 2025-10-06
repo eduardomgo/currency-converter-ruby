@@ -1,5 +1,5 @@
 module AuthHelper
-  def set_authorization()
+  def set_authorization
     request.headers.merge!(api_key_header)
   end
 

@@ -1,9 +1,9 @@
 class Transaction < ApplicationRecord
-  self.primary_key = 'transaction_id'
+  self.primary_key = "transaction_id"
   belongs_to :user
 
   before_validation :convert_value, on: :create
-  
+
   AVAILABLE_CURRENCIES = %w[BRL USD EUR JPY].freeze
   validates :from_currency, :to_currency, :from_value, presence: true
   validates :from_value, numericality: { greater_than: 0 }

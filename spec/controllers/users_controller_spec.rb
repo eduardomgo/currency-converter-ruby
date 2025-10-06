@@ -5,7 +5,7 @@ RSpec.describe UsersController, type: :controller do
     allow_any_instance_of(ApplicationController).to receive(:authorization).and_return(true)
     allow_any_instance_of(ApplicationController).to receive(:authentication).and_return(true)
   end
-  
+
   describe 'POST #create' do
     let(:valid_params) do
       {
