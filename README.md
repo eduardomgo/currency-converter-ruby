@@ -1,26 +1,46 @@
-README
+# Currency Converter
+## Overview
+A simple currency conversion API built with Ruby on Rails 8.0.3. It follows standard REST conventions and includes authentication, validations, and RSpec test coverage.
 
-Rails version 8.0.3
+## Prequisites
+``` 
+Rails 8.0.3
 Ruby 3.4.4
+```
 
-Com Docker Compose:
-Start the Docker daemon
-Run: docker compose up --build in the terminal, WSL, or PowerShell
+## Quick Start
+You can run the app either with Docker Compose or directly with Rails.
 
-Sem Docker Compose:
-Install the corresponding versions of Rails(8.0.3) and Ruby(3.4.4).
+With Docker Compose:
+Start the Docker daemon and run (on WSL or terminal):
+```
+docker compose up --build
+```
+
+Without Docker Compose:
+Install the required versions of Ruby (3.4.4) and Rails (8.0.3), then run:
+```
 bundle install
 rails db:create
 rails db:migrate
 rails s
+```
 
-Testes rodam com rspec:
+## Tests
+Run the test suite with RSpec:
+``` 
 bundle exec rspec
+```
+Unit and request specs are included to validate models, controllers, and authentication flow. The project also uses SimpleCov to measure test coverage. Reports are generated automatically under the coverage/ directory after running the tests.
 
-O arquivo .env-example contem todas as variáveis de ambiente que o projeto espera encontrar, crie um .env e as adicione. O projeto está usando a lib "dotenv".
+## Environment
 
-A coleção do postman está na base do projeto, é o arquivo "Currency Converter.postman_collection.json".
+The .env-example file contains all required environment variables. The project uses the dotenv gem for configuration management.
 
-Considerações finais
 
-A rota de index de transações por usuário foi implementada como o pedido, enviando o user_id, mesmo que eu ache que não faz muito sentido o usuário poder ver as transações de outro usuário. Se a rota só pode ser acessada logado poderia simplesmente pegar o user_id pelo current_user.
+## Documentation
+API documentation was created using Postman. The collection file is available as Currency Converter.postman_collection.json.
+
+## Final thougths
+
+The /transactions index route includes a user_id parameter as per specification. In a real-world setup, this would typically rely on the authenticated current_user context instead.

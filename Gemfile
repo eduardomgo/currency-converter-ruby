@@ -46,6 +46,7 @@ gem "thruster", require: false
 # gem "rack-cors"
 
 group :development, :test do
+  gem 'simplecov', require: false
   gem "rspec-rails", "~> 8.0.0"
 end
 
