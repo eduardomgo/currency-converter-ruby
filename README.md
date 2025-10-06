@@ -17,7 +17,8 @@ rails s
 Tests are run with RSpec:
 bundle exec rspec
 
-The .env-example file contains all the environment variables expected by the project.
-I’m using the dotenv library.
+The .env-example file contains all the environment variables expected by the project. I’m using the dotenv library.
+
+The post collection is added on the base of the project, "Currency Converter.postman_collection.json".
 
 The transactions route was implemented as requested, sending the user_id, although I believe it doesn’t make much sense for a user to be able to view other users’ transactions.
