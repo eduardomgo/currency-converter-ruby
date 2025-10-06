@@ -6,6 +6,7 @@ class Transaction < ApplicationRecord
   
   AVAILABLE_CURRENCIES = %w[BRL USD EUR JPY].freeze
   validates :from_currency, :to_currency, :from_value, presence: true
+  validates :from_value, numericality: { greater_than: 0 }
 
   def convert_value
     errors.add(:from_currency) unless AVAILABLE_CURRENCIES.include?(self.from_currency)
