@@ -9,6 +9,10 @@ gem "pg", "~> 1.6"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 
+# Redis and Sidekiq for background jobs 
+gem "redis", "~> 5.2"
+gem "sidekiq", "~> 7.3"
+
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
 

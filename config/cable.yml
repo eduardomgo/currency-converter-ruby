@@ -3,15 +3,10 @@
 # not a terminal started via bin/rails console! Add "console" to any action or any ERB template view
 # to make the web console appear.
 development:
-  adapter: async
-
-test:
-  adapter: test
+  adapter: redis
+  url: <%= ENV.fetch("REDIS_URL", "redis://127.0.0.1:6379/0") %>
 
 production:
-  adapter: solid_cable
-  connects_to:
-    database:
-      writing: cable
-  polling_interval: 0.1.seconds
-  message_retention: 1.day
+  adapter: redis
+  url: <%= ENV.fetch("REDIS_URL") %>
+  channel_prefix: currency_converter_production

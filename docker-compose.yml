@@ -20,6 +20,15 @@ services:
       - db
     environment:
       DATABASE_HOST: db
+  sidekiq:
+    build: .
+    command: bash -lc "bundle exec sidekiq -C config/sidekiq.yml"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [redis]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
 
 volumes:
   db_data:
